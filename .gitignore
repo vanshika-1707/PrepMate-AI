@@ -1,0 +1,25 @@
+
+# Backend dependencies
+Backend/node_modules/
+
+# Frontend dependencies
+Frontend/node_modules/
+
+# Frontend build
+Frontend/dist/
+
+# Environment variables
+Backend/.env
+Frontend/.env
+.env
+.env.*
+
+# Keep example environment files
+!.env.example
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
