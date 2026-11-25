@@ -16,7 +16,7 @@ export async function register({ username, email, password }) {
         return response.data
 
     } catch (err) {
- 
+
         console.log(err)
 
     }
@@ -51,7 +51,6 @@ export async function logout() {
     }
 }
 
-
 export async function getMe() {
 
     try {
@@ -61,10 +60,7 @@ export async function getMe() {
         return response.data
 
     } catch (err) {
-
         console.log(err)
-        return null
-
     }
 
 }
