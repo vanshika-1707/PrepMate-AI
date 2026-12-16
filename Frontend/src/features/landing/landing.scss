@@ -1,0 +1,927 @@
+// PrepMate AI — Dark Editorial Cinematic Pill Reveal Landing Page Styles
+$color-obsidian: #15161c;
+$color-surface: #1b1c24;
+$color-card: #22242e;
+$color-text-primary: #f5f5f4;
+$color-text-secondary: #b4b8c5;
+$color-hairline: #4b4f62;
+$color-border-subtle: #323544;
+$color-pill-placeholder: #353846;
+$color-button-bg: #f5f5f4;
+$color-button-text: #15161c;
+
+$ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+$reveal-duration: 2.1s;
+$collapse-duration: 1.05s;
+
+// Lenis Smooth Scroll Base
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.landing-page {
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: $color-obsidian;
+    color: $color-text-primary;
+    transition: background-color 1.4s $ease-cinematic;
+
+    &--entering,
+    &--revealed {
+        background-color: $color-surface;
+    }
+
+    &--entering {
+        animation: landingBgReveal $reveal-duration $ease-cinematic forwards;
+    }
+
+    &--collapsing {
+        background-color: $color-obsidian;
+        transition: background-color $collapse-duration $ease-cinematic;
+    }
+}
+
+@keyframes landingBgReveal {
+    0%, 28% {
+        background-color: $color-obsidian;
+    }
+    100% {
+        background-color: $color-surface;
+    }
+}
+
+// ==========================================
+// Top Navigation
+// ==========================================
+.landing-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 3rem;
+    background: linear-gradient(to bottom, rgba($color-surface, 0.92) 0%, rgba($color-surface, 0) 100%);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: translateY(-24px);
+    pointer-events: none;
+
+    &--visible {
+        animation: navSlideDown 0.9s $ease-cinematic 1.15s forwards;
+        pointer-events: auto;
+    }
+
+    &--hidden {
+        opacity: 0;
+        transform: translateY(-24px);
+        transition: opacity 0.45s $ease-cinematic, transform 0.45s $ease-cinematic;
+        pointer-events: none;
+    }
+
+    &__group {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+
+        &--right {
+            gap: 1.25rem;
+        }
+    }
+
+    &__link {
+        background: none;
+        border: none;
+        padding: 0;
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: $color-text-secondary;
+        text-decoration: none;
+        cursor: pointer;
+        transition: color 0.2s ease, opacity 0.2s ease;
+
+        &:hover {
+            color: $color-text-primary;
+        }
+    }
+
+    &__cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.55rem 1.2rem;
+        border-radius: 999px;
+        background-color: $color-button-bg;
+        color: $color-button-text;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+
+        &:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+    }
+}
+
+@keyframes navSlideDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-24px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// ==========================================
+// Hero Section & Expanding Pill
+// ==========================================
+.landing-hero {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    padding: 6.5rem 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.landing-hero__decor {
+    position: absolute;
+    inset: 5.5rem 3rem auto;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    opacity: 0;
+
+    &--visible {
+        animation: decorFadeIn 0.8s $ease-cinematic 1.35s forwards;
+    }
+
+    &--hidden {
+        opacity: 0;
+        transition: opacity 0.35s ease;
+    }
+}
+
+.landing-hero__decor-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $color-text-secondary;
+
+    svg {
+        width: 14px;
+        height: 14px;
+        stroke: $color-text-secondary;
+    }
+}
+
+@keyframes decorFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.landing-hero__stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding-block: 2rem;
+}
+
+.wordmark-lockup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.75rem, 2.2vw, 2.25rem);
+    max-width: 100%;
+}
+
+.wordmark-half {
+    font-size: clamp(2.65rem, 7.2vw, 7.25rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    color: $color-text-primary;
+    user-select: none;
+    white-space: nowrap;
+    transition: transform 0.9s $ease-cinematic;
+}
+
+// ==========================================
+// Expanding Pill & AI Neural Visual
+// ==========================================
+.hero-pill {
+    position: relative;
+    flex-shrink: 0;
+    width: 2px;
+    height: 20px;
+    border-radius: 999px;
+    background-color: $color-hairline;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    will-change: width, height, border-radius, background-color;
+
+    &--entering {
+        animation: pillRevealDesktop $reveal-duration $ease-cinematic forwards;
+    }
+
+    &--revealed {
+        width: clamp(210px, 26vw, 350px);
+        height: clamp(88px, 12vw, 130px);
+        border-radius: 999px;
+        background-color: #090c14;
+        box-shadow: 0 0 40px rgba(91, 124, 255, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    &--collapsing {
+        animation: pillCollapseDesktop $collapse-duration $ease-cinematic forwards;
+    }
+}
+
+@keyframes pillRevealDesktop {
+    0% {
+        width: 2px;
+        height: 18px;
+        border-radius: 999px;
+        background-color: $color-hairline;
+    }
+    14% {
+        width: 2px;
+        height: clamp(54px, 7vw, 76px);
+        border-radius: 999px;
+        background-color: $color-hairline;
+    }
+    30% {
+        width: clamp(24px, 3vw, 34px);
+        height: clamp(68px, 8.5vw, 94px);
+        border-radius: 999px;
+        background-color: $color-pill-placeholder;
+    }
+    58% {
+        width: clamp(88px, 12vw, 130px);
+        height: clamp(88px, 12vw, 130px);
+        border-radius: 999px;
+        background-color: #121624;
+    }
+    100% {
+        width: clamp(210px, 26vw, 350px);
+        height: clamp(88px, 12vw, 130px);
+        border-radius: 999px;
+        background-color: #090c14;
+    }
+}
+
+@keyframes pillCollapseDesktop {
+    0% {
+        width: clamp(210px, 26vw, 350px);
+        height: clamp(88px, 12vw, 130px);
+        border-radius: 999px;
+        background-color: #090c14;
+    }
+    42% {
+        width: clamp(88px, 12vw, 130px);
+        height: clamp(88px, 12vw, 130px);
+        border-radius: 999px;
+        background-color: #121624;
+    }
+    70% {
+        width: clamp(24px, 3vw, 34px);
+        height: clamp(68px, 8.5vw, 94px);
+        border-radius: 999px;
+        background-color: $color-pill-placeholder;
+    }
+    100% {
+        width: 2px;
+        height: 18px;
+        border-radius: 999px;
+        background-color: $color-hairline;
+    }
+}
+
+// Fully opaque AI visual clipped strictly by the expanding pill container
+.ai-visual {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(92, 152, 255, 0.36) 0%, rgba(124, 92, 255, 0.2) 40%, rgba(9, 12, 20, 0.98) 78%),
+        linear-gradient(135deg, #070a12 0%, #12192c 50%, #090c14 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+
+    &__svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+    &__link {
+        stroke: rgba(158, 202, 255, 0.48);
+        stroke-width: 1.15;
+        stroke-dasharray: 6 5;
+        animation: neuralDash 7s linear infinite;
+    }
+
+    &__ring {
+        fill: none;
+        stroke: rgba(173, 209, 255, 0.3);
+        stroke-width: 1;
+        transform-origin: 180px 70px;
+        animation: corePulse 3.6s ease-in-out infinite;
+
+        &--outer {
+            stroke: rgba(139, 164, 255, 0.2);
+            animation-delay: 0.9s;
+        }
+    }
+
+    &__core {
+        fill: #eef5ff;
+        filter: drop-shadow(0 0 12px rgba(122, 168, 255, 0.95));
+        transform-origin: 180px 70px;
+        animation: coreBreathe 2.8s ease-in-out infinite;
+    }
+
+    &__node {
+        fill: #a5caff;
+        filter: drop-shadow(0 0 6px rgba(122, 168, 255, 0.8));
+    }
+
+    &__particle {
+        fill: rgba(220, 236, 255, 0.8);
+        animation: particleFloat 4.5s ease-in-out infinite alternate;
+
+        &:nth-of-type(even) {
+            animation-duration: 5.8s;
+            animation-delay: -1.4s;
+        }
+    }
+}
+
+@keyframes neuralDash {
+    to {
+        stroke-dashoffset: -44;
+    }
+}
+
+@keyframes corePulse {
+    0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.55;
+    }
+    50% {
+        transform: scale(1.06);
+        opacity: 0.95;
+    }
+}
+
+@keyframes coreBreathe {
+    0%, 100% {
+        transform: scale(0.92);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translate(0, 0);
+        opacity: 0.35;
+    }
+    100% {
+        transform: translate(4px, -6px);
+        opacity: 0.9;
+    }
+}
+
+// ==========================================
+// Hero Footer
+// ==========================================
+.landing-footer {
+    display: grid;
+    grid-template-columns: minmax(260px, 420px) 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding-top: 1.5rem;
+    opacity: 0;
+    transform: translateY(28px);
+    pointer-events: none;
+
+    &--visible {
+        animation: footerRise 0.9s $ease-cinematic 1.2s forwards;
+        pointer-events: auto;
+    }
+
+    &--hidden {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.45s $ease-cinematic, transform 0.45s $ease-cinematic;
+        pointer-events: none;
+    }
+
+    &__copy {
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: $color-text-secondary;
+        font-weight: 400;
+    }
+
+    &__line {
+        height: 1px;
+        width: 100%;
+        background-color: $color-hairline;
+        transform-origin: center;
+        transform: scaleX(0);
+
+        &--visible {
+            animation: lineExpandOutward 0.85s $ease-cinematic 1.3s forwards;
+        }
+
+        &--hidden {
+            transform: scaleX(0);
+            transition: transform 0.4s $ease-cinematic;
+        }
+    }
+
+    &__button {
+        border: none;
+        outline: none;
+        padding: 0.9rem 1.8rem;
+        border-radius: 999px;
+        background-color: $color-button-bg;
+        color: $color-button-text;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: transform 0.22s ease, opacity 0.22s ease;
+
+        &:hover:not(:disabled) {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        &:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+    }
+}
+
+@keyframes footerRise {
+    0% {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lineExpandOutward {
+    0% {
+        transform: scaleX(0);
+    }
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+// ==========================================
+// Product Features, How It Works & Contact
+// ==========================================
+.landing-page--scroll-reveal-ready [data-scroll-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    visibility: hidden;
+    transition: opacity 0.75s $ease-cinematic, transform 0.75s $ease-cinematic, visibility 0s;
+}
+
+.landing-page--scroll-reveal-ready [data-scroll-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+.landing-section {
+    padding: 5.5rem 3rem;
+    border-top: 1px solid $color-border-subtle;
+    max-width: 1360px;
+    margin-inline: auto;
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 2rem;
+        margin-bottom: 3rem;
+        flex-wrap: wrap;
+    }
+
+    &__eyebrow {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #7aa8ff;
+        margin-bottom: 0.75rem;
+    }
+
+    &__title {
+        font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.08;
+        color: $color-text-primary;
+        max-width: 16ch;
+    }
+
+    &__subtitle {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: $color-text-secondary;
+        max-width: 44ch;
+    }
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+
+.feature-card {
+    background-color: $color-card;
+    border: 1px solid $color-border-subtle;
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    transition: transform 0.25s $ease-cinematic, border-color 0.25s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        border-color: rgba(122, 168, 255, 0.5);
+    }
+
+    &__index {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: #7aa8ff;
+    }
+
+    &__title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: $color-text-primary;
+    }
+
+    &__desc {
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: $color-text-secondary;
+    }
+}
+
+.workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.workflow-step {
+    padding: 1.75rem;
+    border-top: 1px solid $color-border-subtle;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    &__num {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #7aa8ff;
+        letter-spacing: 0.04em;
+    }
+
+    &__title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: $color-text-primary;
+    }
+
+    &__desc {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: $color-text-secondary;
+    }
+}
+
+.contact-band {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    background-color: $color-card;
+    border: 1px solid $color-border-subtle;
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+
+    &__title {
+        font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        color: $color-text-primary;
+        margin-bottom: 0.5rem;
+    }
+
+    &__copy {
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: $color-text-secondary;
+        max-width: 50ch;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+    }
+
+    &__secondary {
+        padding: 0.85rem 1.5rem;
+        border-radius: 999px;
+        border: 1px solid $color-hairline;
+        color: $color-text-primary;
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+
+        &:hover {
+            border-color: $color-text-primary;
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+    }
+
+    &__primary {
+        padding: 0.85rem 1.6rem;
+        border-radius: 999px;
+        background-color: $color-button-bg;
+        color: $color-button-text;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+            opacity: 0.9;
+        }
+    }
+}
+
+// ==========================================
+// Mobile Responsiveness (<= 720px)
+// ==========================================
+@media (max-width: 720px) {
+    .landing-nav {
+        padding: 1rem 20px;
+        gap: 0.75rem;
+
+        &__group {
+            gap: 0.85rem;
+            flex-wrap: wrap;
+
+            &--right {
+                gap: 0.65rem;
+                flex-shrink: 0;
+            }
+        }
+
+        &__link {
+            font-size: 0.78rem;
+        }
+
+        &__cta {
+            padding: 0.45rem 0.9rem;
+            font-size: 0.78rem;
+        }
+    }
+
+    .landing-hero {
+        padding: 5.5rem 20px 2rem;
+    }
+
+    .landing-hero__decor {
+        inset: 4.75rem 20px auto;
+    }
+
+    .wordmark-lockup {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .wordmark-half {
+        font-size: clamp(2.5rem, 13vw, 4.1rem);
+    }
+
+    .hero-pill {
+        width: 20px;
+        height: 2px;
+
+        &--entering {
+            animation: pillRevealMobile $reveal-duration $ease-cinematic forwards;
+        }
+
+        &--revealed {
+            width: min(230px, 64vw);
+            height: 150px;
+            border-radius: 999px;
+            background-color: #090c14;
+        }
+
+        &--collapsing {
+            animation: pillCollapseMobile $collapse-duration $ease-cinematic forwards;
+        }
+    }
+
+    .landing-footer {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        text-align: left;
+
+        &__button {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    .landing-section {
+        padding: 3.5rem 20px;
+    }
+
+    .workflow-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-band {
+        padding: 1.75rem;
+    }
+}
+
+@keyframes pillRevealMobile {
+    0% {
+        width: 24px;
+        height: 2px;
+        border-radius: 999px;
+        background-color: $color-hairline;
+    }
+    14% {
+        width: 68px;
+        height: 2px;
+        border-radius: 999px;
+        background-color: $color-hairline;
+    }
+    30% {
+        width: 84px;
+        height: 24px;
+        border-radius: 999px;
+        background-color: $color-pill-placeholder;
+    }
+    58% {
+        width: 112px;
+        height: 112px;
+        border-radius: 999px;
+        background-color: #121624;
+    }
+    100% {
+        width: min(230px, 64vw);
+        height: 150px;
+        border-radius: 999px;
+        background-color: #090c14;
+    }
+}
+
+@keyframes pillCollapseMobile {
+    0% {
+        width: min(230px, 64vw);
+        height: 150px;
+        border-radius: 999px;
+        background-color: #090c14;
+    }
+    42% {
+        width: 112px;
+        height: 112px;
+        border-radius: 999px;
+        background-color: #121624;
+    }
+    70% {
+        width: 84px;
+        height: 24px;
+        border-radius: 999px;
+        background-color: $color-pill-placeholder;
+    }
+    100% {
+        width: 24px;
+        height: 2px;
+        border-radius: 999px;
+        background-color: $color-hairline;
+    }
+}
+
+// ==========================================
+// Reduced Motion Support
+// ==========================================
+@media (prefers-reduced-motion: reduce) {
+    .landing-page,
+    .landing-nav,
+    .landing-hero__decor,
+    .hero-pill,
+    .landing-footer,
+    .landing-footer__line,
+    .ai-visual__link,
+    .ai-visual__ring,
+    .ai-visual__core,
+    .ai-visual__particle {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .landing-page {
+        background-color: $color-surface;
+    }
+
+    .landing-nav,
+    .landing-hero__decor,
+    .landing-footer {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+    }
+
+    .landing-footer__line {
+        transform: scaleX(1);
+    }
+
+    .hero-pill {
+        width: clamp(210px, 26vw, 350px);
+        height: clamp(88px, 12vw, 130px);
+        background-color: #090c14;
+    }
+
+    @media (max-width: 720px) {
+        .hero-pill {
+            width: min(230px, 64vw);
+            height: 150px;
+        }
+    }
+}

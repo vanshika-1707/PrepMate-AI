@@ -1,0 +1,943 @@
+// ── Shared Variables (mirrors home.scss theme) ────────────────────────────────
+$bg-page: #16171d;
+$bg-card: #22242e;
+$bg-panel: #2a2d38;
+$bg-input: #191b22;
+$border-color: #323544;
+$text-primary: #f5f5f4;
+$text-muted: #b4b8c5;
+$accent: #7aa8ff;
+$accent-alt: #a5c4ff;
+$font-stack: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-decorative: 'Instrument Serif', Georgia, serif;
+
+// severity palette
+$severity-high: #ff6b6b;
+$severity-medium: #f5a623;
+$severity-low: #3fb950;
+
+// ── Page Shell ────────────────────────────────────────────────────────────────
+.interview-page {
+    width: 100%;
+    height: 100vh;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(122, 168, 255, 0.07) 0%, rgba(22, 23, 29, 0) 45%),
+        $bg-page;
+    color: $text-primary;
+    font-family: $font-stack;
+    padding: 5.5rem 2.5rem 2rem;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+// ── Fixed Top Bar ─────────────────────────────────────────────────────────────
+.interview-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 2.5rem;
+    background: linear-gradient(to bottom, rgba($bg-page, 0.94) 0%, rgba($bg-page, 0) 100%);
+    backdrop-filter: blur(8px);
+
+    &__left {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    &__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.85rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: $text-primary;
+        text-decoration: none;
+    }
+
+    &__pill {
+        width: 18px;
+        height: 8px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #5b7cff, #9cc7ff);
+        display: inline-block;
+    }
+
+    &__back {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: $text-muted;
+        text-decoration: none;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: $text-primary;
+        }
+    }
+}
+
+.download-resume-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 0.75rem;
+    border: none;
+    background-color: $text-primary;
+    color: $bg-page;
+    font-family: $font-stack;
+    font-size: 0.85rem;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+
+    &:hover:not(:disabled) {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+
+    &:disabled {
+        opacity: 0.65;
+        cursor: wait;
+    }
+}
+
+// ── Main Shell ────────────────────────────────────────────────────────────────
+.interview-shell {
+    width: 100%;
+    max-width: 1280px;
+    height: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.interview-workspace {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 2rem;
+    flex: 1;
+    min-height: 0;
+}
+
+.interview-sidebar {
+    position: sticky;
+    top: 5.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+    min-height: 0;
+}
+
+.interview-sidebar .download-resume-btn {
+    margin-top: auto;
+}
+
+// ── Summary Bento Header ──────────────────────────────────────────────────────
+.interview-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.75rem;
+    align-items: start;
+    flex: 0 0 auto;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid $border-color;
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.65rem;
+    }
+
+    &__eyebrow {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $accent;
+    }
+
+    &__title {
+        font-size: clamp(2rem, 3.8vw, 3.1rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.06;
+        color: $text-primary;
+
+        .decorative-title {
+            font-family: $font-decorative;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 1.12em;
+            color: $accent-alt;
+        }
+    }
+
+    &__stats {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        font-size: 0.875rem;
+        color: $text-muted;
+
+        .dot-sep {
+            opacity: 0.45;
+        }
+    }
+
+    &__metrics {
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-end;
+    }
+}
+
+.match-score {
+    &__ring {
+        width: 88px;
+        height: 88px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 3.5px solid;
+
+        &.score--high {
+            border-color: $severity-low;
+        }
+
+        &.score--mid {
+            border-color: $severity-medium;
+        }
+
+        &.score--low {
+            border-color: $severity-high;
+        }
+    }
+
+    &__value {
+        font-size: 1.55rem;
+        font-weight: 800;
+        color: $text-primary;
+        line-height: 1;
+    }
+
+    &__pct {
+        font-size: 0.7rem;
+        color: $text-muted;
+    }
+
+    &__sub {
+        margin: 0;
+        font-size: 0.8rem;
+        font-weight: 500;
+
+        &.score--high { color: $severity-low; }
+        &.score--mid { color: $severity-medium; }
+        &.score--low { color: $severity-high; }
+    }
+}
+
+.skill-gap-panel {
+    display: flex;
+    min-width: 0;
+    width: 100%;
+    max-width: 34rem;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid $border-color;
+    border-radius: 1rem;
+    background: $bg-card;
+
+    &__header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    &__heading {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        h2 {
+            margin: 0;
+            color: $text-primary;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+    }
+
+    &__heading > span {
+        min-width: 1.4rem;
+        padding: 0.1rem 0.35rem;
+        border-radius: 999px;
+        background: $bg-panel;
+        color: $text-muted;
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    &__score {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.55rem;
+
+        .match-score__ring {
+            width: 3.4rem;
+            height: 3.4rem;
+            border-width: 3px;
+        }
+
+        .match-score__value {
+            font-size: 1.1rem;
+        }
+
+        .match-score__pct {
+            font-size: 0.58rem;
+        }
+    }
+
+    &__score-meta {
+        display: flex;
+        max-width: 8rem;
+        min-height: 3.4rem;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.15rem;
+        text-align: right;
+
+        > span {
+            color: $text-muted;
+            font-size: 0.58rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .match-score__sub {
+            font-size: 0.68rem;
+        }
+    }
+
+    &__list {
+        display: flex;
+        max-height: 8rem;
+        flex-direction: column;
+        gap: 0.55rem;
+        margin: 0;
+        padding: 0;
+        overflow-y: auto;
+        list-style: none;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    &__item {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+    }
+
+    &__skill {
+        overflow: hidden;
+        color: #d4d4d8;
+        font-size: 0.75rem;
+        line-height: 1.3;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__indicator {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 0.45rem;
+    }
+
+    &__severity {
+        min-width: 3.8rem;
+        font-size: 0.62rem;
+        font-weight: 700;
+        text-align: right;
+        text-transform: capitalize;
+
+        &--high { color: $severity-high; }
+        &--medium { color: $severity-medium; }
+        &--low { color: $severity-low; }
+        &--unknown { color: $text-muted; }
+    }
+
+    &__meter {
+        display: flex;
+        gap: 0.16rem;
+    }
+
+    &__segment {
+        width: 0.55rem;
+        height: 0.22rem;
+        border-radius: 999px;
+        background: $bg-panel;
+
+        &--filled {
+            .skill-gap-panel__meter--high & { background: $severity-high; }
+            .skill-gap-panel__meter--medium & { background: $severity-medium; }
+            .skill-gap-panel__meter--low & { background: $severity-low; }
+        }
+    }
+
+    &__empty {
+        margin: 0;
+        color: $text-muted;
+        font-size: 0.75rem;
+    }
+}
+
+// ── Section Tabs ──────────────────────────────────────────────────────────────
+.interview-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.8rem 0.9rem;
+        border-radius: 0.75rem;
+        border: 1px solid $border-color;
+        background-color: $bg-card;
+        color: $text-muted;
+        font-family: $font-stack;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+        &:hover {
+            border-color: #4b4f62;
+            color: $text-primary;
+        }
+
+        &--active {
+            background-color: rgba($accent, 0.12);
+            border-color: rgba($accent, 0.5);
+            color: $text-primary;
+            font-weight: 600;
+
+            .interview-tabs__count {
+                background-color: rgba($accent, 0.18);
+                color: $accent-alt;
+            }
+        }
+    }
+
+    &__icon {
+        display: flex;
+        align-items: center;
+    }
+
+    &__count {
+        margin-left: auto;
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        background: $bg-panel;
+        color: $text-muted;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+}
+
+// ── Main Content ──────────────────────────────────────────────────────────────
+.interview-content {
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 0.4rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar { display: none; }
+}
+
+.content-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+
+    h2 {
+        margin: 0;
+        color: $text-primary;
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+
+    &__count {
+        padding: 0.25rem 0.75rem;
+        border: 1px solid $border-color;
+        border-radius: 999px;
+        background: $bg-card;
+        color: $text-muted;
+        font-size: 0.8rem;
+    }
+}
+
+.q-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+.q-card {
+    overflow: hidden;
+    border: 1px solid $border-color;
+    border-radius: 1rem;
+    background: $bg-card;
+    transition: border-color 0.2s ease;
+
+    &:hover,
+    &--open {
+        border-color: rgba($accent, 0.45);
+    }
+
+    &__header {
+        display: flex;
+        width: 100%;
+        align-items: flex-start;
+        gap: 0.85rem;
+        padding: 1.15rem 1.25rem;
+        border: 0;
+        background: none;
+        color: $text-primary;
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    &__index {
+        flex-shrink: 0;
+        margin-top: 2px;
+        padding: 0.2rem 0.45rem;
+        border: 1px solid rgba($accent, 0.25);
+        border-radius: 0.4rem;
+        background: rgba($accent, 0.12);
+        color: $accent;
+        font-size: 0.72rem;
+        font-weight: 700;
+    }
+
+    &__question {
+        flex: 1;
+        margin: 0;
+        color: $text-primary;
+        font-size: 0.95rem;
+        font-weight: 500;
+        line-height: 1.55;
+    }
+
+    &__chevron {
+        flex-shrink: 0;
+        margin-top: 2px;
+        color: $text-muted;
+        transition: transform 0.2s ease, color 0.2s ease;
+
+        &--open {
+            color: $accent;
+            transform: rotate(180deg);
+        }
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 1.25rem 1.25rem;
+        border-top: 1px solid $border-color;
+        background: rgba($bg-input, 0.55);
+    }
+
+    &__section {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+
+        p {
+            margin: 0;
+            color: #d4d4d8;
+            font-size: 0.875rem;
+            line-height: 1.65;
+        }
+    }
+
+    &__tag {
+        width: fit-content;
+        padding: 0.18rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+
+        &--intention {
+            border: 1px solid rgba(#a78bfa, 0.25);
+            background: rgba(#a78bfa, 0.12);
+            color: #a78bfa;
+        }
+
+        &--answer {
+            border: 1px solid rgba($severity-low, 0.25);
+            background: rgba($severity-low, 0.12);
+            color: $severity-low;
+        }
+    }
+}
+
+.roadmap-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.roadmap-day {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid $border-color;
+
+    &__header {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    &__badge {
+        padding: 0.15rem 0.6rem;
+        border: 1px solid rgba($accent, 0.25);
+        border-radius: 999px;
+        background: rgba($accent, 0.12);
+        color: $accent;
+        font-size: 0.72rem;
+        font-weight: 700;
+    }
+
+    &__focus {
+        margin: 0;
+        color: $text-primary;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    &__tasks {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.55rem;
+            color: #d4d4d8;
+            font-size: 0.85rem;
+            line-height: 1.55;
+        }
+    }
+
+    &__bullet {
+        width: 5px;
+        height: 5px;
+        flex-shrink: 0;
+        margin-top: 8px;
+        border-radius: 50%;
+        background: $accent;
+    }
+}
+
+.roadmap-empty {
+    color: $text-muted;
+    font-size: 0.9rem;
+}
+
+// ── Roadmap ───────────────────────────────────────────────────────────────────
+.roadmap-layout {
+    display: grid;
+    height: 100%;
+    min-height: 18rem;
+    grid-template-columns: 230px minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid $border-color;
+    border-radius: 1rem;
+    background: $bg-card;
+}
+
+.roadmap-sidebar {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.9rem;
+    border-right: 1px solid $border-color;
+    background: rgba($bg-input, 0.65);
+}
+
+.roadmap-day-list {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar { display: none; }
+    li { min-width: 0; }
+}
+
+.roadmap-day-option {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1.8rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem;
+    border: 1px solid transparent;
+    border-radius: 0.7rem;
+    background: $bg-card;
+    color: $text-primary;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+        border-color: rgba($accent, 0.4);
+    }
+
+    &--selected {
+        border-color: rgba($accent, 0.7);
+        background: rgba($accent, 0.13);
+    }
+
+    &__number {
+        display: grid;
+        width: 1.65rem;
+        height: 1.65rem;
+        place-items: center;
+        border-radius: 50%;
+        background: $bg-panel;
+        color: $text-muted;
+        font-size: 0.68rem;
+        font-weight: 700;
+    }
+
+    &__text {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 0.12rem;
+
+        strong {
+            color: $text-primary;
+            font-size: 0.75rem;
+        }
+
+        > span {
+            display: -webkit-box;
+            overflow: hidden;
+            color: $text-muted;
+            font-size: 0.65rem;
+            line-height: 1.35;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+    }
+}
+
+.roadmap-sidebar .download-resume-btn {
+    margin-top: auto;
+}
+
+.roadmap-detail {
+    min-width: 0;
+    overflow-y: auto;
+    padding: 1.2rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar { display: none; }
+
+    h2 {
+        margin: 1rem 0;
+        color: $text-primary;
+        font-size: clamp(1.15rem, 2vw, 1.55rem);
+        line-height: 1.25;
+    }
+
+    .roadmap-empty {
+        color: $text-muted;
+        font-size: 0.9rem;
+    }
+
+    &__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+
+    &__badge {
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        background: rgba($accent, 0.14);
+        color: $accent-alt;
+        font-size: 0.67rem;
+        font-weight: 700;
+    }
+
+    &__tasks {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.7rem 0.8rem;
+            border: 1px solid rgba($border-color, 0.7);
+            border-radius: 0.65rem;
+            background: $bg-panel;
+        }
+
+        li > span {
+            width: 0.35rem;
+            height: 0.35rem;
+            flex: 0 0 auto;
+            margin-top: 0.4rem;
+            border-radius: 50%;
+            background: $accent;
+        }
+
+        p {
+            margin: 0;
+            color: #d4d4d8;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+    }
+}
+
+// ── Responsive ────────────────────────────────────────────────────────────────
+@media (max-width: 960px) {
+    .interview-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .interview-hero__metrics {
+        justify-content: flex-start;
+    }
+
+    .interview-workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .interview-sidebar {
+        position: static;
+        height: auto;
+        min-height: 0;
+    }
+
+    .interview-tabs {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .interview-tabs__item {
+        flex: 1 1 220px;
+    }
+}
+
+@media (max-width: 720px) {
+    .interview-page {
+        padding: 5rem 1.25rem 3rem;
+    }
+
+    .interview-topbar {
+        padding: 1rem 1.25rem;
+    }
+
+    .interview-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .interview-hero__title {
+        font-size: clamp(1.2rem, 5vw, 1.65rem);
+    }
+
+    .interview-hero__stats {
+        gap: 0.3rem;
+        font-size: 0.65rem;
+    }
+
+    .skill-gap-panel {
+        padding: 0.8rem;
+    }
+
+    .interview-tabs {
+        gap: 0.35rem;
+
+        &__item {
+            gap: 0.35rem;
+            padding: 0.5rem 0.65rem;
+            font-size: 0.68rem;
+        }
+    }
+}
