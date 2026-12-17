@@ -159,7 +159,7 @@ The application currently reads:
 - `PORT` is declared in the environment, but `server.js` currently starts the server on fixed port `3000`.
 - The existing `GEMINI_API_KEY` variable name does not match `GOOGLE_GENAI_API_KEY`, which is the name used by `ai.service.js`. Rename or add the variable as `GOOGLE_GENAI_API_KEY`.
 - CORS allows `http://localhost:5173`.
-- Frontend API URLs are currently hard-coded to `http://localhost:3000`.
+- In local development, Vite proxies `/api` requests to `http://localhost:3000`. Set `VITE_API_URL` in the frontend environment when the API is hosted at a separate origin, such as in production.
 - `.env` contains credentials and should not be committed to source control. The exposed database URI, JWT secret, and API key should be rotated before deployment.
 
 ## 7. Authentication
