@@ -1,0 +1,45 @@
+flowchart LR
+    %% PrepMate-AI high-level architecture
+    subgraph CLIENT["Frontend · React 19 + Vite"]
+        UI["React UI<br/>Auth · Dashboard · Interview Report"]
+        AXIOS["Axios REST client<br/>Cookie credentials"]
+        UI --> AXIOS
+    end
+
+    subgraph SERVER["Backend · Node.js + Express 5"]
+        API["Express API<br/>/api/auth · /api/interview"]
+        ROUTES["Route handlers"]
+        AUTH["JWT auth middleware<br/>Cookie verification"]
+        UPLOAD["Multer upload middleware"]
+        CTRL["Controllers<br/>Auth · Interview"]
+        PDFPARSE["pdf-parse<br/>Extract resume text"]
+        AISVC["AI service<br/>Gemini + Zod validation"]
+        PUPPETEER["Puppeteer<br/>HTML → A4 PDF"]
+        API --> ROUTES
+        ROUTES --> AUTH
+        ROUTES --> UPLOAD
+        AUTH --> CTRL
+        UPLOAD --> CTRL
+        CTRL --> PDFPARSE
+        CTRL --> AISVC
+        CTRL --> PUPPETEER
+    end
+
+    GEMINI["Google Gemini API<br/>Interview report + resume HTML"]
+    DB[("MongoDB · Mongoose<br/>Users · Interview reports · JWT blacklist")]
+
+    AXIOS <-->|"HTTP / JSON + cookies"| API
+    PDFPARSE --> AISVC
+    AISVC <-->|"Generate structured content"| GEMINI
+    AISVC -->|"Save / retrieve data"| DB
+    CTRL <-->|"User & report persistence"| DB
+    PUPPETEER -->|"Generated PDF response"| API
+
+    classDef client fill:#e8f1ff,stroke:#3974c6,color:#17365d,stroke-width:1.5px;
+    classDef server fill:#edf7f0,stroke:#3d8b58,color:#174b2b,stroke-width:1.5px;
+    classDef external fill:#fff3df,stroke:#c58a2b,color:#62400d,stroke-width:1.5px;
+    classDef database fill:#f2eafe,stroke:#8055b5,color:#42256b,stroke-width:1.5px;
+    class UI,AXIOS client;
+    class API,ROUTES,AUTH,UPLOAD,CTRL,PDFPARSE,AISVC,PUPPETEER server;
+    class GEMINI external;
+    class DB database;
